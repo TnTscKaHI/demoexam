@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPro - Портал онлайн-курсов</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="./js/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-icon">📘</span>
+                EduPro
+            </a>
+            <nav class="nav" id="mainNav">
+                <a href="pages/login.html">Вход</a>
+                <a href="pages/register.html">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Обучение, которое меняет жизнь</h1>
+                <p>Профессиональные курсы с гарантией результата</p>
+                <a href="pages/register.html" class="hero-btn">Начать обучение</a>
+            </div>
+        </section>
+
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide">
+                    <img src="uploads/slide1.jpg" alt="Курсы программирования">
+                    <div class="slide-caption">Программирование</div>
+                </div>
+                <div class="slide">
+                    <img src="uploads/slide2.jpg" alt="Веб-дизайн">
+                    <div class="slide-caption">Веб-дизайн</div>
+                </div>
+                <div class="slide">
+                    <img src="uploads/slide3.jpg" alt="Базы данных">
+                    <div class="slide-caption">Базы данных</div>
+                </div>
+                <div class="slide">
+                    <img src="uploads/slide4.jpg" alt="Сертификация">
+                    <div class="slide-caption">Официальная сертификация</div>
+                </div>
+            </div>
+            <button class="slider-btn prev">❮</button>
+            <button class="slider-btn next">❯</button>
+            <div class="slider-dots"></div>
+        </div>
+
+        <section class="features">
+            <div class="container">
+                <h2>Почему выбирают EduPro?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <div class="feature-icon">📚</div>
+                        <h3>Актуальные знания</h3>
+                        <p>Современные программы от экспертов рынка</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">👨‍🏫</div>
+                        <h3>Опытные преподаватели</h3>
+                        <p>Практикующие специалисты своего дела</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎓</div>
+                        <h3>Официальный документ</h3>
+                        <p>Удостоверение государственного образца</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">💻</div>
+                        <h3>Онлайн-платформа</h3>
+                        <p>Учитесь из любой точки мира</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>EduPro</h4>
+                    <p>Качественное образование для всех</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>info@edupro.ru</p>
+                    <p>8 (800) 123-45-67</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EduPro. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/slider.js"></script>
+    <script>
+        $(document).ready(function() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            
+            if (token && user) {
+                const userData = JSON.parse(user);
+                $('#mainNav').html(`
+                    <span class="user-greeting">👋 ${userData.full_name}</span>
+                    <a href="pages/dashboard.html">Личный кабинет</a>
+                    <a href="#" id="logoutFromMain" class="logout-link">Выйти</a>
+                `);
+                
+                $('#logoutFromMain').click(function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.reload();
+                });
+            } else {
+                $('#mainNav').html(`
+                    <a href="pages/login.html">Вход</a>
+                    <a href="pages/register.html">Регистрация</a>
+                `);
+            }
+        });
+    </script>
+</body>
+</html>

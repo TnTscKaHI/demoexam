@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новая заявка - EduPro</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/jquery-3.7.1.min.js"></script>
+    <script src="../js/main.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="dashboard.html" class="logo">EduPro</a>
+            <nav class="nav">
+                <a href="dashboard.html">Мои заявки</a>
+                <a href="application.html">Новая заявка</a>
+                <a href="#" id="logoutBtn">Выйти</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="form-container" style="margin: 20px auto;">
+            <h2 style="text-align: center; margin-bottom: 20px;">Новая заявка на обучение</h2>
+            
+            <form id="appForm">
+                <div class="form-group">
+                    <label>Курс</label>
+                    <select id="course_id" required>
+                        <option value="">Загрузка курсов...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Желаемая дата начала обучения</label>
+                    <input type="date" name="start_date" id="start_date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Способ оплаты</label>
+                    <select name="payment_method" id="payment_method" required>
+                        <option value="">Выберите способ оплаты</option>
+                        <option value="cash">Наличными</option>
+                        <option value="transfer">Перевод по номеру телефона</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn" id="submitBtn">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="../js/application.js"></script>
+</body>
+</html>

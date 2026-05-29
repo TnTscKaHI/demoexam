@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет - EduPro</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/jquery-3.7.1.min.js"></script>
+    <script src="../js/main.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="../index.html" class="logo">EduPro</a>
+            <nav class="nav">
+                <a href="application.html">Новая заявка</a>
+                <span>Здравствуйте, <span id="userName"></span>!</span>
+                <a href="#" id="logoutBtn">Выйти</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1>Мои заявки</h1>
+        
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+        </div>
+        
+        <div id="appsContainer"></div>
+    </div>
+    
+    <!-- Модальное окно для отзыва -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Оставить отзыв</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="reviewForm">
+                <input type="hidden" id="reviewId">
+                <div class="form-group">
+                    <textarea id="review" rows="4" placeholder="Расскажите о качестве образовательных услуг..."></textarea>
+                </div>
+                <button type="submit" class="btn" id="submitReview">Отправить отзыв</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
